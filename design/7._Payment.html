@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7. Payment — EaseMyTrip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b49e3ba11313a7d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#005DB7',
+        'brand-blue-deep': '#004D99',
+        'brand-blue-cyan': '#0D65C2',
+        'brand-orange': '#C44708',
+        'brand-orange-hover': '#A63B00',
+        'success': '#147A38',
+        'success-soft': '#E8F7EE',
+        'warning': '#F59E0B',
+        'warning-soft': '#FEF3C7',
+        'promo-purple': '#6D28D9',
+        'promo-pink': '#E11D48',
+        'light-primary': '#004D99',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF4FF',
+        'light-on-primary-container': '#003063',
+        'light-secondary': '#A63B00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#5A1C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2F4F7',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#111827',
+        'light-surface-variant': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#E5E7EB',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1565C0',
+        'dark-on-primary-container': '#DAE5FF',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#5A1C00',
+        'dark-secondary-container': '#BF4500',
+        'dark-on-secondary-container': '#FFECE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#0B1C30',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#424752',
+        'dark-on-surface-variant': '#C2C6D4',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#424752',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-light-background text-light-on-surface font-body antialiased">
+
+  <!-- Shared Header Shell -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+      <a href="../flight-search-home/FlightSearchHome.html" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-9 h-9 rounded-md bg-brand-blue flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">flight_takeoff</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-primary leading-none">EaseMyTrip<span class="text-brand-orange">.com</span></span>
+          <span class="font-body text-body-sm text-light-on-surface-variant leading-tight">Bharat ka Travel App</span>
+        </div>
+      </a>
+      <nav aria-label="Booking progress" class="hidden md:flex items-center gap-gutter-md font-label text-label-md">
+        <a href="../flight-review/FlightReview.html" class="text-light-on-surface-variant hover:text-light-primary">1. Review &amp; Travellers</a>
+        <span class="text-light-outline">→</span>
+        <a href="../seat-selection/SeatSelection.html" class="text-light-on-surface-variant hover:text-light-primary">2. Seat Selection</a>
+        <span class="text-light-outline">→</span>
+        <a href="../meal-selection/MealSelection.html" class="text-light-on-surface-variant hover:text-light-primary">3. Meal Selection</a>
+        <span class="text-light-outline">→</span>
+        <span class="text-light-primary">4. Payment</span>
+      </nav>
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button type="button" onclick="document.getElementById(&#39;need-help-dialog&#39;).showModal()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-brand-blue bg-light-primary-container text-light-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+          <span>Need help?</span>
+        </button>
+        <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Login or Signup</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1240px] mx-auto px-gutter-xl py-gutter-xl grid grid-cols-12 gap-gutter-xl items-start">
+    <!-- Left Column (8 cols) -->
+    <div class="col-span-8 flex flex-col gap-gutter-lg">
+
+      <!-- Flight Detail Summary -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm overflow-hidden">
+        <header class="px-gutter-xl py-gutter-sm bg-light-primary-container border-b border-light-outline-variant flex items-center justify-between">
+          <h1 class="font-headline text-title-md text-light-on-surface">Flight Detail</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant">24×7 customer support · Lowest fares guaranteed</span>
+        </header>
+        <div class="px-gutter-xl py-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-light-primary flex items-center justify-center text-light-on-primary font-headline text-label-md">6E</div>
+            <div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-gutter-sm py-0.5 rounded bg-light-on-surface text-light-surface font-label text-label-sm">DEPARTURE</span>
+                <span class="font-headline text-title-md text-light-on-surface">New Delhi → Mumbai</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Thu-14Jan2027 · IndiGo · 14:50 - 19:05 · Economy · 1 Stop · 04h 15m</p>
+            </div>
+          </div>
+          <a href="../flight-review/FlightReview.html" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface">View details</a>
+        </div>
+      </section>
+
+      <!-- Traveller Details Summary -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm overflow-hidden">
+        <header class="px-gutter-xl py-gutter-sm bg-light-primary-container border-b border-light-outline-variant">
+          <h2 class="font-headline text-title-md text-light-on-surface">Traveller Details</h2>
+        </header>
+        <div class="px-gutter-xl py-gutter-md grid grid-cols-5 gap-gutter-md font-body text-body-sm">
+          <div><p class="text-light-on-surface-variant">E-mail</p><p class="font-title text-light-on-surface truncate">aarav.sharma@demo.in</p></div>
+          <div><p class="text-light-on-surface-variant">Contact No.</p><p class="font-title text-light-on-surface tabular-nums">+91 9876543210</p></div>
+          <div><p class="text-light-on-surface-variant">Adult (1)</p><p class="font-title text-light-on-surface">Mr Aarav Sharma</p></div>
+          <div><p class="text-light-on-surface-variant">Child (0)</p></div>
+          <div><p class="text-light-on-surface-variant">Infant (0)</p></div>
+        </div>
+      </section>
+
+      <!-- Wallet Banner -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm px-gutter-xl py-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-md text-brand-orange" aria-hidden="true">account_balance_wallet</span>
+          <p class="font-body text-body-md text-light-on-surface">You have to login to use your <strong>wallet amount</strong></p>
+        </div>
+        <button type="button" class="px-gutter-xl py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">LOG IN</button>
+      </section>
+
+      <!-- Payment Mode Card (Demo Only, Placeholder QR) -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm overflow-hidden">
+        <header class="px-gutter-xl py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-light-on-surface">Payment Mode <span class="font-body text-body-sm text-light-on-surface-variant ml-gutter-sm">(Demo Prototype)</span></h2>
+          <div class="px-gutter-md py-gutter-xs rounded-full border border-light-error/30 bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+            <span>The session will expire in: <strong id="timer-display">09:39s</strong></span>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-12">
+          <!-- Left Payment Method Tabs (4 cols) -->
+          <div class="col-span-4 border-r border-light-outline-variant bg-light-surface-container-low flex flex-col">
+            <button type="button" onclick="selectPayTab(&#39;upi&#39;, this)" class="pay-tab p-gutter-lg text-left bg-light-surface border-l-4 border-brand-blue flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">qr_code_2</span>
+              <div>
+                <p class="font-label text-label-md text-light-primary">UPI</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Make Online Payments Directly from Bank</p>
+              </div>
+            </button>
+            <button type="button" onclick="selectPayTab(&#39;card&#39;, this)" class="pay-tab p-gutter-lg text-left border-t border-light-outline-variant hover:bg-light-surface flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">credit_card</span>
+              <div>
+                <p class="font-label text-label-md text-light-on-surface">Credit/Debit/ATM Cards</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Use VISA, Mastercard, American Express etc.</p>
+              </div>
+            </button>
+            <button type="button" onclick="selectPayTab(&#39;wallets&#39;, this)" class="pay-tab p-gutter-lg text-left border-t border-light-outline-variant hover:bg-light-surface flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">account_balance_wallet</span>
+              <div>
+                <p class="font-label text-label-md text-light-on-surface">Wallets</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Choose Mobikwik, Payzapp, PhonePe or Amazon</p>
+              </div>
+            </button>
+            <button type="button" onclick="selectPayTab(&#39;netbanking&#39;, this)" class="pay-tab p-gutter-lg text-left border-t border-light-outline-variant hover:bg-light-surface flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">account_balance</span>
+              <div>
+                <p class="font-label text-label-md text-light-on-surface">Net Banking</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">All Major banks are supported</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right Payment Panel (8 cols) -->
+          <div class="col-span-8 p-gutter-xl">
+            <div id="pay-panel-upi" class="flex flex-col gap-gutter-lg">
+              <div class="grid grid-cols-12 gap-gutter-lg items-center">
+                <!-- Placeholder QR Box -->
+                <div class="col-span-5 p-gutter-md rounded-md border border-light-outline-variant bg-light-surface flex flex-col items-center gap-gutter-sm">
+                  <!-- Crisp SVG Placeholder QR Code -->
+                  <svg viewBox="0 0 120 120" class="w-36 h-36 text-light-on-surface" aria-label="Demo UPI QR Code">
+                    <rect width="120" height="120" fill="#FFFFFF"></rect>
+                    <rect x="8" y="8" width="32" height="32" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                    <rect x="18" y="18" width="12" height="12" fill="currentColor"></rect>
+                    <rect x="80" y="8" width="32" height="32" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                    <rect x="90" y="18" width="12" height="12" fill="currentColor"></rect>
+                    <rect x="8" y="80" width="32" height="32" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                    <rect x="18" y="90" width="12" height="12" fill="currentColor"></rect>
+                    <rect x="48" y="12" width="8" height="8" fill="currentColor"></rect>
+                    <rect x="64" y="20" width="8" height="16" fill="currentColor"></rect>
+                    <rect x="48" y="48" width="24" height="24" fill="currentColor"></rect>
+                    <rect x="12" y="52" width="16" height="8" fill="currentColor"></rect>
+                    <rect x="84" y="52" width="24" height="8" fill="currentColor"></rect>
+                    <rect x="52" y="84" width="12" height="24" fill="currentColor"></rect>
+                    <rect x="76" y="88" width="16" height="16" fill="currentColor"></rect>
+                  </svg>
+                  <button type="button" onclick="confirmDemoPay()" class="w-full py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-brand-blue-deep">Generate QR Code</button>
+                </div>
+
+                <!-- QR Instructions -->
+                <div class="col-span-7 flex flex-col gap-gutter-sm">
+                  <h3 class="font-headline text-title-md text-light-on-surface">Pay Via QR Code</h3>
+                  <p class="font-label text-label-md text-light-on-surface">How to pay through QR works?</p>
+                  <ol class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
+                    <li><span class="inline-flex w-4 h-4 rounded-full bg-success text-light-on-primary items-center justify-center mr-1">1</span> Open UPI App in your phone</li>
+                    <li><span class="inline-flex w-4 h-4 rounded-full bg-success text-light-on-primary items-center justify-center mr-1">2</span> Scan this QR code in your UPI App</li>
+                    <li><span class="inline-flex w-4 h-4 rounded-full bg-success text-light-on-primary items-center justify-center mr-1">3</span> Proceed to payment &amp; enter UPI PIN</li>
+                  </ol>
+                  <p class="font-label text-label-sm text-light-on-surface mt-gutter-sm">We accepting all UPI apps (PhonePe, GPay, BHIM, Paytm)</p>
+                </div>
+              </div>
+
+              <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+                <p class="font-headline text-headline-sm text-light-on-surface tabular-nums">Total Fare: <span id="upi-total">₹6,228</span></p>
+                <button type="button" onclick="confirmDemoPay()" class="px-gutter-xl py-gutter-sm rounded-full bg-brand-orange text-light-on-primary font-label text-label-md hover:bg-brand-orange-hover">Simulate Demo Payment</button>
+              </div>
+              <p id="demo-success-msg" hidden class="p-gutter-md rounded bg-success-soft border border-success/40 font-label text-label-md text-success">Demo payment confirmed! Booking reference: EMT-DEMO-2026-9041.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">By Continuing, you agree to the Rules, Privacy Policy, User Agreement and Terms &amp; Conditions of EaseMyTrip.</p>
+            </div>
+
+            <div id="pay-panel-other" hidden class="flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-title-md text-light-on-surface">Demo Card / Net Banking Checkout</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">This is a UI prototype. No real payment is processed.</p>
+              <button type="button" onclick="confirmDemoPay()" class="self-start px-gutter-xl py-gutter-sm rounded-full bg-brand-orange text-light-on-primary font-label text-label-md">Complete Demo Payment</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Sticky Sidebar (4 cols) -->
+    <aside class="col-span-4 sticky top-20">
+      <div class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm overflow-hidden">
+        <header class="px-gutter-lg py-gutter-md bg-light-primary-container border-b border-light-outline-variant flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-light-on-surface">Price Summary</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant">1 Adult</span>
+        </header>
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex justify-between font-body text-body-md"><span>Base Price</span><span class="tabular-nums">₹ 4,502</span></div>
+          <div class="flex justify-between font-body text-body-md"><span>Taxes &amp; Services Fees</span><span class="tabular-nums">₹ 1,726</span></div>
+          <div id="sum-others-row" hidden class="flex justify-between font-body text-body-md"><span>Others +</span><span id="sum-others" class="tabular-nums">₹ 0</span></div>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex justify-between items-center bg-warning-soft/50 px-gutter-sm py-gutter-xs rounded">
+            <span class="font-headline text-title-lg">Grand Total</span>
+            <span id="sum-total" class="font-headline text-headline-sm tabular-nums">₹ 6,228</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="need-help-dialog" class="rounded-md bg-light-surface p-0 shadow-2xl border border-light-outline-variant max-w-md w-full backdrop:bg-light-on-surface/50">
+    <header class="px-gutter-xl py-gutter-lg bg-light-primary text-light-on-primary flex items-center justify-between">
+      <h2 class="font-headline text-title-lg">Need help?</h2>
+      <button type="button" onclick="document.getElementById(&#39;need-help-dialog&#39;).close()" aria-label="Close" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-light-surface/15"><span class="material-symbols-outlined text-title-md">close</span></button>
+    </header>
+    <div class="p-gutter-lg"><p class="font-body text-body-sm text-light-on-surface-variant">This is a demo payment screen with a placeholder QR code. Click &#34;Simulate Demo Payment&#34; to test confirmation.</p></div>
+  </dialog>
+
+  <script>
+    let baseFare = 6228, others = 0, promo = 0;
+    try {
+      baseFare = Number(sessionStorage.getItem('emt_fare_price')) || 6228;
+      others = (Number(sessionStorage.getItem('emt_others_base')) || 0) + (Number(sessionStorage.getItem('emt_seat_fee')) || 0) + (Number(sessionStorage.getItem('emt_meal_fee')) || 0);
+      promo = Number(sessionStorage.getItem('emt_promo')) || 0;
+    } catch (e) {}
+
+    document.getElementById('sum-others-row').hidden = others === 0;
+    document.getElementById('sum-others').textContent = '₹ ' + others.toLocaleString('en-IN');
+    const grand = baseFare + others - promo;
+    document.getElementById('sum-total').textContent = '₹ ' + grand.toLocaleString('en-IN');
+    document.getElementById('upi-total').textContent = '₹' + grand.toLocaleString('en-IN');
+
+    function selectPayTab(mode, btn) {
+      document.querySelectorAll('.pay-tab').forEach(b => {
+        b.className = 'pay-tab p-gutter-lg text-left border-t border-light-outline-variant hover:bg-light-surface flex items-start gap-gutter-md';
+      });
+      btn.className = 'pay-tab p-gutter-lg text-left bg-light-surface border-l-4 border-brand-blue flex items-start gap-gutter-md';
+      document.getElementById('pay-panel-upi').hidden = mode !== 'upi';
+      document.getElementById('pay-panel-other').hidden = mode === 'upi';
+    }
+    function confirmDemoPay() {
+      document.getElementById('demo-success-msg').hidden = false;
+    }
+  </script>
+
+
+</body></html>

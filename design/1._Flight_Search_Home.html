@@ -1,0 +1,631 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Flight Search Home — EaseMyTrip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b49e3ba11313a7d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#005DB7',
+        'brand-blue-deep': '#004D99',
+        'brand-blue-cyan': '#0D65C2',
+        'brand-orange': '#C44708',
+        'brand-orange-hover': '#A63B00',
+        'success': '#147A38',
+        'success-soft': '#E8F7EE',
+        'warning': '#F59E0B',
+        'warning-soft': '#FEF3C7',
+        'promo-purple': '#6D28D9',
+        'promo-pink': '#E11D48',
+        'light-primary': '#004D99',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF4FF',
+        'light-on-primary-container': '#003063',
+        'light-secondary': '#A63B00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#5A1C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2F4F7',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#111827',
+        'light-surface-variant': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#E5E7EB',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1565C0',
+        'dark-on-primary-container': '#DAE5FF',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#5A1C00',
+        'dark-secondary-container': '#BF4500',
+        'dark-on-secondary-container': '#FFECE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#0B1C30',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#424752',
+        'dark-on-surface-variant': '#C2C6D4',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#424752',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- Shared Header Shell -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Logo -->
+      <a href="FlightSearchHome.html" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-9 h-9 rounded-md bg-brand-blue flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">flight_takeoff</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-primary leading-none" data-design-text-token="title-lg">EaseMyTrip<span class="text-brand-orange">.com</span></span>
+          <span class="font-body text-body-sm text-light-on-surface-variant leading-tight" data-design-text-token="body-sm">Bharat ka Travel App</span>
+        </div>
+      </a>
+
+      <!-- Primary Travel Verticals Nav -->
+      <nav aria-label="Travel services" class="hidden xl:flex items-center gap-gutter-xs">
+        <a href="FlightSearchHome.html" class="flex flex-col items-center px-gutter-sm py-gutter-xs rounded bg-light-primary-container text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flight</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Flights</span>
+        </a>
+        <a href="#hotels" class="flex flex-col items-center px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hotel</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Hotels</span>
+        </a>
+        <a href="#trains" class="flex flex-col items-center px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">train</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Trains</span>
+        </a>
+        <a href="#bus" class="flex flex-col items-center px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_bus</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bus</span>
+        </a>
+        <a href="#holidays" class="flex flex-col items-center px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">beach_access</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Holidays</span>
+        </a>
+        <a href="#cabs" class="flex flex-col items-center px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_taxi</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Cabs</span>
+        </a>
+        <a href="#activities" class="flex flex-col items-center px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">paragliding</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Activities</span>
+        </a>
+        <a href="#visa" class="flex flex-col items-center px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Visa</span>
+        </a>
+        <a href="#charters" class="flex flex-col items-center px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">airlines</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Charters</span>
+        </a>
+        <a href="#resave" class="relative flex flex-col items-center px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">savings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Resave</span>
+        </a>
+      </nav>
+
+      <!-- Right Utility Actions + Need Help -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button id="need-help-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openHelpModal()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-brand-blue bg-light-primary-container text-light-primary font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+          <span data-design-text-token="label-md">Need help?</span>
+        </button>
+
+        <div class="hidden md:flex items-center gap-gutter-xs text-body-sm text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">headset_mic</span>
+          <span data-design-text-token="body-sm">Customer Service</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+        </div>
+
+        <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-brand-blue-deep transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Login or Signup</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Search Gradient Banner -->
+  <section class="bg-gradient-to-r from-brand-blue-deep to-brand-blue-cyan py-gutter-xl">
+    <div class="max-w-[1240px] mx-auto px-gutter-xl">
+      <!-- Trip Type Row -->
+      <div class="flex items-center justify-between mb-gutter-lg">
+        <div class="flex items-center gap-gutter-sm" role="radiogroup" aria-label="Trip type">
+          <button type="button" onclick="setTripType(this, &#39;One Way&#39;)" class="trip-type-btn px-gutter-lg py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-md shadow-sm">
+            <span data-design-text-token="label-md">One Way</span>
+          </button>
+          <button type="button" onclick="setTripType(this, &#39;Round Trip&#39;)" class="trip-type-btn px-gutter-lg py-gutter-xs rounded-full text-light-on-primary hover:bg-light-surface/15 font-label text-label-md">
+            <span data-design-text-token="label-md">Round Trip</span>
+          </button>
+          <button type="button" onclick="setTripType(this, &#39;Multicity&#39;)" class="trip-type-btn px-gutter-lg py-gutter-xs rounded-full text-light-on-primary hover:bg-light-surface/15 font-label text-label-md">
+            <span data-design-text-token="label-md">Multicity</span>
+          </button>
+        </div>
+        <h1 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">Flight Ticket Booking</h1>
+      </div>
+
+      <!-- Main Search Widget Card -->
+      <div class="bg-light-surface rounded-md shadow-lg grid grid-cols-12 items-stretch relative">
+        <!-- FROM City -->
+        <div class="col-span-3 p-gutter-lg border-r border-light-outline-variant relative">
+          <label for="from-city-select" class="block font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-xs" data-design-text-token="label-sm">FROM</label>
+          <select id="from-city-select" onchange="updateAirportInfo(&#39;from&#39;)" class="w-full border-0 p-0 font-headline text-headline-md text-light-on-surface bg-transparent focus:ring-0 cursor-pointer">
+            <option value="DEL" selected>Delhi</option>
+            <option value="BOM">Mumbai</option>
+            <option value="BLR">Bengaluru</option>
+            <option value="HYD">Hyderabad</option>
+            <option value="CCU">Kolkata</option>
+            <option value="MAA">Chennai</option>
+          </select>
+          <p id="from-airport-desc" class="font-body text-body-sm text-light-on-surface-variant truncate mt-gutter-xs" data-design-text-token="body-sm">[DEL] Indira Gandhi International Airport</p>
+
+          <!-- Swap Cities Button -->
+          <button type="button" onclick="swapCities()" aria-label="Swap departure and destination cities" class="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-light-surface border border-light-outline-variant shadow-sm flex items-center justify-center text-light-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+          </button>
+        </div>
+
+        <!-- TO City -->
+        <div class="col-span-3 p-gutter-lg pl-gutter-xl border-r border-light-outline-variant">
+          <label for="to-city-select" class="block font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-xs" data-design-text-token="label-sm">TO</label>
+          <select id="to-city-select" onchange="updateAirportInfo(&#39;to&#39;)" class="w-full border-0 p-0 font-headline text-headline-md text-light-on-surface bg-transparent focus:ring-0 cursor-pointer">
+            <option value="BOM" selected>Mumbai</option>
+            <option value="DEL">Delhi</option>
+            <option value="BLR">Bengaluru</option>
+            <option value="HYD">Hyderabad</option>
+            <option value="CCU">Kolkata</option>
+            <option value="MAA">Chennai</option>
+          </select>
+          <p id="to-airport-desc" class="font-body text-body-sm text-light-on-surface-variant truncate mt-gutter-xs" data-design-text-token="body-sm">[BOM] Chhatrapati Shivaji International Airport</p>
+        </div>
+
+        <!-- DEPARTURE DATE -->
+        <div class="col-span-2 p-gutter-lg border-r border-light-outline-variant">
+          <span class="block font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-xs" data-design-text-token="label-sm">DEPARTURE DATE</span>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span id="dep-day" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">28</span>
+            <span id="dep-month" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Dec&#39;2026</span>
+          </div>
+          <input type="date" id="dep-date-input" value="2026-12-28" onchange="updateDepDate()" aria-label="Departure date" class="mt-gutter-xs w-full border-0 p-0 font-body text-body-sm text-light-on-surface-variant bg-transparent focus:ring-0 cursor-pointer">
+        </div>
+
+        <!-- RETURN DATE -->
+        <div class="col-span-2 p-gutter-lg border-r border-light-outline-variant">
+          <span class="block font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-xs" data-design-text-token="label-sm">RETURN DATE</span>
+          <p id="return-hint" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm text-balance" data-design-text-token="body-sm">Book a round trip to save more</p>
+        </div>
+
+        <!-- TRAVELLER AND CLASS -->
+        <div class="col-span-2 p-gutter-lg relative">
+          <button type="button" onclick="toggleTravellerPopover()" class="w-full text-left rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="block font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-xs" data-design-text-token="label-sm">TRAVELLER AND CLASS</span>
+            <div class="flex items-center justify-between">
+              <div class="flex items-baseline gap-gutter-xs">
+                <span id="traveller-count-display" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">1</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Traveller(s)</span>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </div>
+            <p id="cabin-class-display" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Economy</p>
+          </button>
+
+          <!-- Traveller & Class Popover -->
+          <div id="traveller-popover" hidden class="absolute right-0 top-full mt-gutter-sm w-80 bg-light-surface rounded-md border border-light-outline-variant shadow-xl p-gutter-lg z-30">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Adults</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">12+ yrs</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" onclick="changeTraveller(&#39;adults&#39;, -1)" aria-label="Decrease adults" class="w-7 h-7 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">-</button>
+                  <span id="adults-val" class="w-5 text-center font-label text-label-md tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" onclick="changeTraveller(&#39;adults&#39;, 1)" aria-label="Increase adults" class="w-7 h-7 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Children</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2-12 yrs</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" onclick="changeTraveller(&#39;children&#39;, -1)" aria-label="Decrease children" class="w-7 h-7 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">-</button>
+                  <span id="children-val" class="w-5 text-center font-label text-label-md tabular-nums" data-design-text-token="label-md">0</span>
+                  <button type="button" onclick="changeTraveller(&#39;children&#39;, 1)" aria-label="Increase children" class="w-7 h-7 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">+</button>
+                </div>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant">
+                <p class="font-label text-label-md text-light-on-surface mb-gutter-sm" data-design-text-token="label-md">Cabin Class</p>
+                <div class="grid grid-cols-2 gap-gutter-xs">
+                  <button type="button" onclick="selectCabinClass(&#39;Economy&#39;, this)" class="cabin-btn px-gutter-sm py-gutter-xs rounded border border-brand-blue bg-light-primary-container text-light-primary font-label text-label-sm">Economy</button>
+                  <button type="button" onclick="selectCabinClass(&#39;Premium Economy&#39;, this)" class="cabin-btn px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Prem. Economy</button>
+                  <button type="button" onclick="selectCabinClass(&#39;Business&#39;, this)" class="cabin-btn px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Business</button>
+                  <button type="button" onclick="selectCabinClass(&#39;First Class&#39;, this)" class="cabin-btn px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">First Class</button>
+                </div>
+              </div>
+              <button type="button" onclick="toggleTravellerPopover()" class="w-full py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md">Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEARCH CTA Row + Special Fares -->
+      <div class="mt-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md flex-wrap">
+          <span class="font-label text-label-md text-light-on-primary" data-design-text-token="label-md">Special Fares (Optional):</span>
+          <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-on-primary/40 bg-light-surface/10 text-light-on-primary cursor-pointer hover:bg-light-surface/20">
+            <input type="radio" name="special-fare" value="defence" class="text-brand-orange focus:ring-0">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Defence Forces · Up to ₹600 Off</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-on-primary/40 bg-light-surface/10 text-light-on-primary cursor-pointer hover:bg-light-surface/20">
+            <input type="radio" name="special-fare" value="students" class="text-brand-orange focus:ring-0">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Students · Extra baggage, discount</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-on-primary/40 bg-light-surface/10 text-light-on-primary cursor-pointer hover:bg-light-surface/20">
+            <input type="radio" name="special-fare" value="senior" class="text-brand-orange focus:ring-0">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Senior Citizens · Up to ₹600 Off</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-on-primary/40 bg-light-surface/10 text-light-on-primary cursor-pointer hover:bg-light-surface/20">
+            <input type="radio" name="special-fare" value="doctors" class="text-brand-orange focus:ring-0">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Doctors Nurses · Up to ₹600 Off</span>
+          </label>
+        </div>
+
+        <a href="../flight-results/FlightResults.html" onclick="saveSearchState()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center px-10 py-gutter-md rounded-md bg-brand-orange text-light-on-primary font-headline text-title-lg tracking-wide hover:bg-brand-orange-hover transition-colors duration-state-change shadow-md">
+          <span data-design-text-token="title-lg">SEARCH</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-[1240px] mx-auto px-gutter-xl py-gutter-xl pb-24">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-gutter-lg flex items-center gap-gutter-xs text-body-sm text-light-on-surface-variant">
+      <a href="FlightSearchHome.html" class="text-light-primary hover:underline" data-design-text-token="body-sm">Home</a>
+      <span aria-hidden="true">&gt;</span>
+      <span data-design-text-token="body-sm">Flights Booking</span>
+    </nav>
+
+    <!-- Flight Booking Offers -->
+    <section>
+      <div class="flex items-center justify-between mb-gutter-xl">
+        <h2 class="font-headline text-headline-lg text-light-on-surface mx-auto" data-design-text-token="headline-lg">Flight Booking Offers</h2>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-xl items-stretch">
+        <!-- Offer Card 1 -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md border border-light-outline-variant bg-light-surface shadow-sm overflow-hidden flex flex-col justify-between hover:border-brand-blue transition-colors duration-state-change">
+          <div class="h-36 bg-gradient-to-r from-light-primary to-brand-blue p-gutter-lg flex flex-col justify-between text-light-on-primary">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm bg-light-surface/20 px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">New User Offer</span>
+              <span class="font-headline text-title-lg" data-design-text-token="title-lg">1st BOOKING</span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md" data-design-text-token="headline-md">Flat 12% OFF*</p>
+              <span class="inline-block mt-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface/20 font-mono text-mono-md" data-design-text-token="mono-md">EMTFIRST</span>
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
+            <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Register Now &amp; Get Flat 12% OFF* on Your First Flight Booking with Us</p>
+            <div class="flex items-center justify-between pt-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Valid till : 31st Dec 2026</span>
+              <a href="../flight-results/FlightResults.html" class="font-label text-label-md text-light-primary hover:underline inline-flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-md">Book Now</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Offer Card 2 -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md border border-light-outline-variant bg-light-surface shadow-sm overflow-hidden flex flex-col justify-between hover:border-brand-blue transition-colors duration-state-change">
+          <div class="h-36 bg-gradient-to-r from-light-on-surface to-light-primary p-gutter-lg flex flex-col justify-between text-light-on-primary">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm bg-light-surface/20 px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Air India Special</span>
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">flight</span>
+            </div>
+            <p class="font-headline text-title-lg" data-design-text-token="title-lg">Fly With The Best Discount on Air India Flights</p>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
+            <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Unlock Up to INR 7,500 OFF* on Flights from India to Selected International Destinations</p>
+            <div class="flex items-center justify-between pt-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Valid Till: 31st Dec 2026</span>
+              <a href="../flight-results/FlightResults.html" class="font-label text-label-md text-light-primary hover:underline inline-flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-md">Book Now</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Offer Card 3 -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md border border-light-outline-variant bg-light-surface shadow-sm overflow-hidden flex flex-col justify-between hover:border-brand-blue transition-colors duration-state-change">
+          <div class="h-36 bg-gradient-to-r from-brand-blue-deep to-light-primary p-gutter-lg flex flex-col justify-between text-light-on-primary">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm bg-light-surface/20 px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Price Match</span>
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
+            </div>
+            <p class="font-headline text-title-lg" data-design-text-token="title-lg">Book Flights At The Lowest Price Guaranteed*</p>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
+            <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Fly at the Lowest Fare or Get Double the Fare Difference</p>
+            <div class="flex items-center justify-end pt-gutter-sm">
+              <a href="../flight-results/FlightResults.html" class="font-label text-label-md text-light-primary hover:underline inline-flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-md">Book Now</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-gutter-xl flex justify-center">
+        <a href="../flight-results/FlightResults.html" class="px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-brand-blue-deep transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">View All</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating EVA AI Travel Assistant Pill -->
+  <button type="button" onclick="openHelpModal(&#39;chat&#39;)" class="fixed bottom-6 right-6 z-30 flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface border border-brand-blue shadow-lg hover:bg-light-primary-container transition-colors duration-state-change">
+    <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+    </span>
+    <div class="text-left">
+      <p class="font-headline text-label-md text-light-primary leading-none" data-design-text-token="label-md">EVA</p>
+      <p class="font-body text-body-sm text-light-on-surface-variant leading-tight" data-design-text-token="body-sm">AI Travel Assistant</p>
+    </div>
+  </button>
+
+  <!-- Need Help? 3-Mode Support Dialog -->
+  <dialog id="need-help-dialog" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" class="rounded-md bg-light-surface p-0 shadow-2xl border border-light-outline-variant max-w-md w-full backdrop:bg-light-on-surface/50">
+    <header class="px-gutter-xl py-gutter-lg bg-light-primary text-light-on-primary flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">support_agent</span>
+        <h2 class="font-headline text-title-lg" data-design-text-token="title-lg">Need help?</h2>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;need-help-dialog&#39;).close()" aria-label="Close help panel" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-light-surface/15">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg">
+      <!-- 3-mode selector -->
+      <div class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container p-gutter-xs rounded mb-gutter-lg">
+        <button type="button" onclick="switchHelpTab(&#39;tips&#39;)" id="help-tab-tips" class="help-tab px-gutter-sm py-gutter-xs rounded bg-light-surface text-light-primary shadow-sm font-label text-label-sm">On-screen tips</button>
+        <button type="button" onclick="switchHelpTab(&#39;chat&#39;)" id="help-tab-chat" class="help-tab px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm">Chat</button>
+        <button type="button" onclick="switchHelpTab(&#39;phone&#39;)" id="help-tab-phone" class="help-tab px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm">Phone call</button>
+      </div>
+
+      <!-- Panel 1: On-screen explanation (default) -->
+      <div id="help-panel-tips" class="flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded bg-light-primary-container border border-brand-blue/30">
+          <p class="font-label text-label-md text-light-primary mb-gutter-xs" data-design-text-token="label-md">On-screen explanation (Default)</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Short &#34;What is this?&#34; tips appear beside fare terms, cancellation rules, and add-ons throughout your booking.</p>
+        </div>
+        <div class="p-gutter-md rounded border border-light-outline-variant">
+          <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">What are Special Fares?</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Discounted fares for Defence Forces, Students, Senior Citizens, or Doctors &amp; Nurses. Valid ID required at airport check-in.</p>
+        </div>
+      </div>
+
+      <!-- Panel 2: Chat Demo -->
+      <div id="help-panel-chat" hidden class="flex flex-col gap-gutter-md">
+        <div class="h-48 overflow-y-auto p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm" id="chat-messages">
+          <div class="self-start max-w-[85%] p-gutter-sm rounded bg-light-surface border border-light-outline-variant">
+            <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Hi! I&#39;m EVA, your EaseMyTrip assistant. Ask me about baggage, fares, or promo codes.</p>
+          </div>
+        </div>
+        <div class="flex gap-gutter-xs">
+          <input id="chat-input" type="text" placeholder="Type a question..." class="flex-1 rounded border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm">
+          <button type="button" onclick="sendDemoChat()" class="px-gutter-md py-gutter-xs rounded bg-brand-orange text-light-on-primary font-label text-label-sm">Send</button>
+        </div>
+      </div>
+
+      <!-- Panel 3: Phone Call Demo -->
+      <div id="help-panel-phone" hidden class="flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+          <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">24×7 Flight Support Helpline</p>
+          <p class="font-mono text-title-lg text-light-primary mt-gutter-xs" data-design-text-token="title-lg">1800-103-6787 (Demo)</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Average wait time: under 2 minutes.</p>
+        </div>
+        <button type="button" onclick="this.textContent=&#39;Callback requested! Agent will call +91 9876543210&#39;" class="w-full py-gutter-sm rounded-full bg-brand-orange text-light-on-primary font-label text-label-md">Request Instant Callback</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const AIRPORTS = {
+      DEL: '[DEL] Indira Gandhi International Airport',
+      BOM: '[BOM] Chhatrapati Shivaji International Airport',
+      BLR: '[BLR] Kempegowda International Airport',
+      HYD: '[HYD] Rajiv Gandhi International Airport',
+      CCU: '[CCU] Netaji Subhas Chandra Bose International Airport',
+      MAA: '[MAA] Chennai International Airport'
+    };
+    let adults = 1, children = 0, cabinClass = 'Economy';
+
+    function updateAirportInfo(side) {
+      const sel = document.getElementById(side + '-city-select');
+      document.getElementById(side + '-airport-desc').textContent = AIRPORTS[sel.value] || '';
+    }
+    function swapCities() {
+      const from = document.getElementById('from-city-select');
+      const to = document.getElementById('to-city-select');
+      const tmp = from.value;
+      from.value = to.value;
+      to.value = tmp;
+      updateAirportInfo('from');
+      updateAirportInfo('to');
+    }
+    function setTripType(btn, label) {
+      document.querySelectorAll('.trip-type-btn').forEach(b => {
+        b.className = 'trip-type-btn px-gutter-lg py-gutter-xs rounded-full text-light-on-primary hover:bg-light-surface/15 font-label text-label-md';
+      });
+      btn.className = 'trip-type-btn px-gutter-lg py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-md shadow-sm';
+      document.getElementById('return-hint').textContent = label === 'Round Trip' ? '18 Jan 2027 · Save ₹450' : 'Book a round trip to save more';
+    }
+    function updateDepDate() {
+      const val = document.getElementById('dep-date-input').value;
+      if (!val) return;
+      const d = new Date(val + 'T00:00:00');
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      document.getElementById('dep-day').textContent = String(d.getDate()).padStart(2, '0');
+      document.getElementById('dep-month').textContent = months[d.getMonth()] + "'" + d.getFullYear();
+    }
+    function toggleTravellerPopover() {
+      const pop = document.getElementById('traveller-popover');
+      pop.hidden = !pop.hidden;
+    }
+    function changeTraveller(type, delta) {
+      if (type === 'adults') adults = Math.max(1, Math.min(9, adults + delta));
+      if (type === 'children') children = Math.max(0, Math.min(6, children + delta));
+      document.getElementById('adults-val').textContent = adults;
+      document.getElementById('children-val').textContent = children;
+      document.getElementById('traveller-count-display').textContent = adults + children;
+    }
+    function selectCabinClass(cls, btn) {
+      cabinClass = cls;
+      document.getElementById('cabin-class-display').textContent = cls;
+      document.querySelectorAll('.cabin-btn').forEach(b => {
+        b.className = 'cabin-btn px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm';
+      });
+      btn.className = 'cabin-btn px-gutter-sm py-gutter-xs rounded border border-brand-blue bg-light-primary-container text-light-primary font-label text-label-sm';
+    }
+    function saveSearchState() {
+      try {
+        sessionStorage.setItem('emt_from', document.getElementById('from-city-select').value);
+        sessionStorage.setItem('emt_to', document.getElementById('to-city-select').value);
+        sessionStorage.setItem('emt_travellers', String(adults + children));
+        sessionStorage.setItem('emt_class', cabinClass);
+      } catch (e) {}
+    }
+    function openHelpModal(mode) {
+      document.getElementById('need-help-dialog').showModal();
+      switchHelpTab(mode || 'tips');
+    }
+    function switchHelpTab(tab) {
+      ['tips', 'chat', 'phone'].forEach(t => {
+        document.getElementById('help-panel-' + t).hidden = (t !== tab);
+        document.getElementById('help-tab-' + t).className = t === tab
+          ? 'help-tab px-gutter-sm py-gutter-xs rounded bg-light-surface text-light-primary shadow-sm font-label text-label-sm'
+          : 'help-tab px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm';
+      });
+    }
+    function sendDemoChat() {
+      const inp = document.getElementById('chat-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const box = document.getElementById('chat-messages');
+      box.innerHTML += '<div class="self-end max-w-[85%] p-gutter-sm rounded bg-light-primary text-light-on-primary"><p class="font-body text-body-sm">' + txt.replace(/</g, '&lt;') + '</p></div>';
+      box.innerHTML += '<div class="self-start max-w-[85%] p-gutter-sm rounded bg-light-surface border border-light-outline-variant"><p class="font-body text-body-sm text-light-on-surface">Thanks! On Delhi–Mumbai flights, Saver includes 7 kg cabin + 15 kg check-in baggage.</p></div>';
+      inp.value = '';
+      box.scrollTop = box.scrollHeight;
+    }
+  </script>
+
+
+</body></html>

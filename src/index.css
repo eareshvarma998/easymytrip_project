@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #005DB7;
+  --color-brand-blue-deep: #004D99;
+  --color-brand-blue-cyan: #0D65C2;
+  --color-brand-orange: #C44708;
+  --color-brand-orange-hover: #A63B00;
+  --color-success: #147A38;
+  --color-success-soft: #E8F7EE;
+  --color-warning: #F59E0B;
+  --color-warning-soft: #FEF3C7;
+  --color-promo-purple: #6D28D9;
+  --color-promo-pink: #E11D48;
+
+  --color-light-primary: #004D99;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #EBF4FF;
+  --color-light-on-primary-container: #003063;
+  --color-light-secondary: #A63B00;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFEDE7;
+  --color-light-on-secondary-container: #5A1C00;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F2F4F7;
+  --color-light-on-background: #111827;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-dim: #E5E7EB;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F8FAFC;
+  --color-light-surface-container: #F1F5F9;
+  --color-light-surface-container-high: #E2E8F0;
+  --color-light-surface-container-highest: #CBD5E1;
+  --color-light-on-surface: #111827;
+  --color-light-surface-variant: #E5E7EB;
+  --color-light-on-surface-variant: #4B5563;
+  --color-light-outline: #6B7280;
+  --color-light-outline-variant: #E5E7EB;
+
+  --font-display: "Red Hat Text", system-ui, sans-serif;
+  --font-headline: "Red Hat Text", system-ui, sans-serif;
+  --font-title: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-light-on-surface);
+    background-color: var(--color-light-background);
+  }
+
+  button,
+  a,
+  select,
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

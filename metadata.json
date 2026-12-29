@@ -1,0 +1,6 @@
+{
+  "name": "EaseMyTrip Flight Booking",
+  "description": "End-to-end domestic flight search, fare comparison, traveller review, seat and meal selection, and demo checkout experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
